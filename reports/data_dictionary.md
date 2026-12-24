@@ -1,210 +1,159 @@
-# Mutual Fund Analytics – Data Dictionary
+# Mutual Fund Analytics - Data Dictionary
 
-## Project Overview
+Database: `data/db/bluestock_mf.db`
 
-This document describes the cleaned datasets and SQLite database.
+## Cleaned CSV datasets
 
-Database: `bluestock_mf.db`
+### `fund_master_clean.csv`
 
-Source directory: `data/raw/`
-
-Processed directory: `data/processed/`
-
-## 1. Cleaned CSV Datasets
-
-### fund_master_clean.csv
-
-**Original source:** `1788499983024-b042c300-01_fund_master.csv`
-
-| Column | Data Type | Business Definition |
+| Column | Data type | Description |
 |---|---|---|
-| `amfi_code` | string | Unique AMFI identifier for a mutual fund scheme. |
-| `fund_house` | object | Asset management company managing the mutual fund. |
-| `scheme_name` | object | Official name of the mutual fund scheme. |
-| `category` | object | Broad investment category of the scheme. |
-| `sub_category` | object | More specific classification within the fund category. |
-| `plan` | object | Investment plan, such as Regular or Direct. |
-| `launch_date` | object | Source attribute representing launch date. |
-| `benchmark` | object | Source attribute representing benchmark. |
-| `expense_ratio_pct` | float64 | Annual scheme expense ratio expressed as a percentage. |
-| `exit_load_pct` | float64 | Source attribute representing exit load pct. |
-| `min_sip_amount` | int64 | Source attribute representing min sip amount. |
-| `min_lumpsum_amount` | int64 | Source attribute representing min lumpsum amount. |
-| `fund_manager` | object | Source attribute representing fund manager. |
-| `risk_category` | object | Source attribute representing risk category. |
-| `sebi_category_code` | object | Source attribute representing sebi category code. |
+| `amfi_code` | `string` | Unique AMFI identifier for a mutual fund scheme. |
+| `fund_house` | `object` | Asset management company managing the mutual fund. |
+| `scheme_name` | `object` | Official name of the mutual fund scheme. |
+| `category` | `object` | Source field: category |
+| `sub_category` | `object` | Source field: sub category |
+| `plan` | `object` | Source field: plan |
+| `launch_date` | `object` | Source field: launch date |
+| `benchmark` | `object` | Source field: benchmark |
+| `expense_ratio_pct` | `float64` | Annual scheme expense ratio expressed as a percentage. |
+| `exit_load_pct` | `float64` | Source field: exit load pct |
+| `min_sip_amount` | `int64` | Source field: min sip amount |
+| `min_lumpsum_amount` | `int64` | Source field: min lumpsum amount |
+| `fund_manager` | `object` | Source field: fund manager |
+| `risk_category` | `object` | Source field: risk category |
+| `sebi_category_code` | `object` | Source field: sebi category code |
 
-### nav_history_clean.csv
+### `nav_history_clean.csv`
 
-**Original source:** `1788499983331-4389156d-02_nav_history.csv`
-
-| Column | Data Type | Business Definition |
+| Column | Data type | Description |
 |---|---|---|
-| `date` | datetime64[ns] | Date of the NAV observation or AUM reporting record. |
-| `amfi_code` | object | Unique AMFI identifier for a mutual fund scheme. |
-| `nav` | float64 | Net Asset Value per mutual fund unit. |
-| `nav_was_missing` | bool | Indicates whether the NAV was imputed using forward filling. |
+| `date` | `datetime64[ns]` | Source field: date |
+| `amfi_code` | `object` | Unique AMFI identifier for a mutual fund scheme. |
+| `nav` | `float64` | Net Asset Value per mutual fund unit. |
+| `nav_was_missing` | `bool` | True when the NAV was filled or the calendar date was inserted. |
 
-### investor_transactions_clean.csv
+### `investor_transactions_clean.csv`
 
-**Original source:** `1788499980509-304c1255-08_investor_transactions.csv`
-
-| Column | Data Type | Business Definition |
+| Column | Data type | Description |
 |---|---|---|
-| `investor_id` | object | Identifier associated with the investor. |
-| `transaction_date` | datetime64[ns] | Date on which the investor transaction occurred. |
-| `amfi_code` | string | Unique AMFI identifier for a mutual fund scheme. |
-| `transaction_type` | object | Transaction classification: SIP, Lumpsum or Redemption. |
-| `amount_inr` | int64 | Transaction amount in Indian Rupees. |
-| `state` | object | Indian state associated with the investor transaction. |
-| `city` | object | City associated with the investor transaction. |
-| `city_tier` | object | Source attribute representing city tier. |
-| `age_group` | object | Source attribute representing age group. |
-| `gender` | object | Source attribute representing gender. |
-| `annual_income_lakh` | float64 | Source attribute representing annual income lakh. |
-| `payment_mode` | object | Source attribute representing payment mode. |
-| `kyc_status` | string | Investor Know Your Customer verification status. |
-| `valid_amount` | bool | Source attribute representing valid amount. |
-| `valid_transaction_type` | bool | Source attribute representing valid transaction type. |
-| `valid_kyc` | bool | Source attribute representing valid kyc. |
+| `investor_id` | `object` | Source field: investor id |
+| `transaction_date` | `datetime64[ns]` | Source field: transaction date |
+| `amfi_code` | `string` | Unique AMFI identifier for a mutual fund scheme. |
+| `transaction_type` | `object` | SIP, Lumpsum or Redemption. |
+| `amount_inr` | `int64` | Investor transaction amount in Indian Rupees. |
+| `state` | `object` | Source field: state |
+| `city` | `object` | Source field: city |
+| `city_tier` | `object` | Source field: city tier |
+| `age_group` | `object` | Source field: age group |
+| `gender` | `object` | Source field: gender |
+| `annual_income_lakh` | `float64` | Source field: annual income lakh |
+| `payment_mode` | `object` | Source field: payment mode |
+| `kyc_status` | `string` | Source field: kyc status |
 
-### portfolio_holdings_clean.csv
+### `scheme_performance_clean.csv`
 
-**Original source:** `1788499982117-e3d6ab98-09_portfolio_holdings.csv`
-
-| Column | Data Type | Business Definition |
+| Column | Data type | Description |
 |---|---|---|
-| `amfi_code` | int64 | Unique AMFI identifier for a mutual fund scheme. |
-| `stock_symbol` | object | Source attribute representing stock symbol. |
-| `stock_name` | object | Source attribute representing stock name. |
-| `sector` | object | Source attribute representing sector. |
-| `weight_pct` | float64 | Portfolio holding weight expressed as a percentage. |
-| `market_value_cr` | float64 | Market value of the portfolio holding in crore INR. |
-| `current_price_inr` | float64 | Current holding price in Indian Rupees. |
-| `portfolio_date` | datetime64[ns] | Source attribute representing portfolio date. |
+| `amfi_code` | `string` | Unique AMFI identifier for a mutual fund scheme. |
+| `scheme_name` | `object` | Official name of the mutual fund scheme. |
+| `fund_house` | `object` | Asset management company managing the mutual fund. |
+| `category` | `object` | Source field: category |
+| `plan` | `object` | Source field: plan |
+| `return_1yr_pct` | `float64` | Source field: return 1yr pct |
+| `return_3yr_pct` | `float64` | Source field: return 3yr pct |
+| `return_5yr_pct` | `float64` | Source field: return 5yr pct |
+| `benchmark_3yr_pct` | `float64` | Source field: benchmark 3yr pct |
+| `alpha` | `float64` | Source field: alpha |
+| `beta` | `float64` | Source field: beta |
+| `sharpe_ratio` | `float64` | Source field: sharpe ratio |
+| `sortino_ratio` | `float64` | Source field: sortino ratio |
+| `std_dev_ann_pct` | `float64` | Source field: std dev ann pct |
+| `max_drawdown_pct` | `float64` | Source field: max drawdown pct |
+| `aum_crore` | `int64` | Assets under management expressed in crore INR. |
+| `expense_ratio_pct` | `float64` | Annual scheme expense ratio expressed as a percentage. |
+| `morningstar_rating` | `int64` | Source field: morningstar rating |
+| `risk_grade` | `object` | Source field: risk grade |
+| `return_anomaly_flag` | `bool` | Source field: return anomaly flag |
+| `expense_ratio_valid` | `bool` | Source field: expense ratio valid |
 
-### benchmark_indices_clean.csv
+### `portfolio_holdings_clean.csv`
 
-**Original source:** `1788499982615-f9647ab2-10_benchmark_indices.csv`
-
-| Column | Data Type | Business Definition |
+| Column | Data type | Description |
 |---|---|---|
-| `date` | datetime64[ns] | Date of the NAV observation or AUM reporting record. |
-| `index_name` | object | Name of the benchmark market index. |
-| `close_value` | float64 | Closing value of the benchmark index. |
+| `amfi_code` | `int64` | Unique AMFI identifier for a mutual fund scheme. |
+| `stock_symbol` | `object` | Source field: stock symbol |
+| `stock_name` | `object` | Source field: stock name |
+| `sector` | `object` | Source field: sector |
+| `weight_pct` | `float64` | Source field: weight pct |
+| `market_value_cr` | `float64` | Source field: market value cr |
+| `current_price_inr` | `float64` | Source field: current price inr |
+| `portfolio_date` | `datetime64[ns]` | Source field: portfolio date |
 
-### aum_by_fund_house_clean.csv
+### `benchmark_indices_clean.csv`
 
-**Original source:** `1788499984134-b0cbf625-03_aum_by_fund_house.csv`
-
-| Column | Data Type | Business Definition |
+| Column | Data type | Description |
 |---|---|---|
-| `date` | datetime64[ns] | Date of the NAV observation or AUM reporting record. |
-| `fund_house` | object | Asset management company managing the mutual fund. |
-| `aum_lakh_crore` | float64 | Assets under management in lakh crore INR. |
-| `aum_crore` | int64 | Assets under management expressed in crore INR. |
-| `num_schemes` | int64 | Number of schemes managed by the fund house. |
+| `date` | `datetime64[ns]` | Source field: date |
+| `index_name` | `object` | Source field: index name |
+| `close_value` | `float64` | Source field: close value |
 
-### monthly_sip_inflows_clean.csv
+### `aum_by_fund_house_clean.csv`
 
-**Original source:** `1788499984405-d702a6c6-04_monthly_sip_inflows.csv`
-
-| Column | Data Type | Business Definition |
+| Column | Data type | Description |
 |---|---|---|
-| `month` | datetime64[ns] | Reporting month of the dataset. |
-| `sip_inflow_crore` | int64 | Monthly SIP investment inflow in crore INR. |
-| `active_sip_accounts_crore` | float64 | Number of active SIP accounts in crore. |
-| `new_sip_accounts_lakh` | float64 | Number of new SIP accounts in lakh. |
-| `sip_aum_lakh_crore` | float64 | SIP assets under management in lakh crore INR. |
-| `yoy_growth_pct` | float64 | Year-on-year growth expressed as a percentage. |
+| `date` | `datetime64[ns]` | Source field: date |
+| `fund_house` | `object` | Asset management company managing the mutual fund. |
+| `aum_lakh_crore` | `float64` | Source field: aum lakh crore |
+| `aum_crore` | `int64` | Assets under management expressed in crore INR. |
+| `num_schemes` | `int64` | Source field: num schemes |
 
-### category_inflows_clean.csv
+### `monthly_sip_inflows_clean.csv`
 
-**Original source:** `1788499984721-4b860901-05_category_inflows.csv`
-
-| Column | Data Type | Business Definition |
+| Column | Data type | Description |
 |---|---|---|
-| `month` | datetime64[ns] | Reporting month of the dataset. |
-| `category` | object | Broad investment category of the scheme. |
-| `net_inflow_crore` | float64 | Net investment inflow in crore INR. |
+| `month` | `datetime64[ns]` | Source field: month |
+| `sip_inflow_crore` | `int64` | Source field: sip inflow crore |
+| `active_sip_accounts_crore` | `float64` | Source field: active sip accounts crore |
+| `new_sip_accounts_lakh` | `float64` | Source field: new sip accounts lakh |
+| `sip_aum_lakh_crore` | `float64` | Source field: sip aum lakh crore |
+| `yoy_growth_pct` | `float64` | Source field: yoy growth pct |
 
-### industry_folio_count_clean.csv
+### `category_inflows_clean.csv`
 
-**Original source:** `1788499985036-da4a0c4a-06_industry_folio_count.csv`
-
-| Column | Data Type | Business Definition |
+| Column | Data type | Description |
 |---|---|---|
-| `month` | datetime64[ns] | Reporting month of the dataset. |
-| `total_folios_crore` | float64 | Total mutual fund folios in crore. |
-| `equity_folios_crore` | float64 | Equity mutual fund folios in crore. |
-| `debt_folios_crore` | float64 | Debt mutual fund folios in crore. |
-| `hybrid_folios_crore` | float64 | Hybrid mutual fund folios in crore. |
-| `others_folios_crore` | float64 | Other mutual fund folios in crore. |
+| `month` | `datetime64[ns]` | Source field: month |
+| `category` | `object` | Source field: category |
+| `net_inflow_crore` | `float64` | Source field: net inflow crore |
 
-### scheme_performance_clean.csv
+### `industry_folio_count_clean.csv`
 
-**Original source:** `1788499985420-bb134abf-07_scheme_performance.csv`
-
-| Column | Data Type | Business Definition |
+| Column | Data type | Description |
 |---|---|---|
-| `amfi_code` | string | Unique AMFI identifier for a mutual fund scheme. |
-| `scheme_name` | object | Official name of the mutual fund scheme. |
-| `fund_house` | object | Asset management company managing the mutual fund. |
-| `category` | object | Broad investment category of the scheme. |
-| `plan` | object | Investment plan, such as Regular or Direct. |
-| `return_1yr_pct` | float64 | Scheme return over one year, expressed as a percentage. |
-| `return_3yr_pct` | float64 | Scheme return over three years, expressed as a percentage. |
-| `return_5yr_pct` | float64 | Scheme return over five years, expressed as a percentage. |
-| `benchmark_3yr_pct` | float64 | Benchmark return over three years. |
-| `alpha` | float64 | Risk-adjusted excess return relative to the benchmark. |
-| `beta` | float64 | Measure of scheme sensitivity to market movements. |
-| `sharpe_ratio` | float64 | Risk-adjusted return measured using total volatility. |
-| `sortino_ratio` | float64 | Risk-adjusted return measured using downside volatility. |
-| `std_dev_ann_pct` | float64 | Annualised standard deviation of scheme returns. |
-| `max_drawdown_pct` | float64 | Maximum observed peak-to-trough decline. |
-| `aum_crore` | int64 | Assets under management expressed in crore INR. |
-| `expense_ratio_pct` | float64 | Annual scheme expense ratio expressed as a percentage. |
-| `morningstar_rating` | int64 | Morningstar scheme rating. |
-| `risk_grade` | object | Qualitative risk classification of the scheme. |
-| `return_anomaly_flag` | bool | Source attribute representing return anomaly flag. |
-| `expense_ratio_valid` | bool | Source attribute representing expense ratio valid. |
+| `month` | `datetime64[ns]` | Source field: month |
+| `total_folios_crore` | `float64` | Source field: total folios crore |
+| `equity_folios_crore` | `float64` | Source field: equity folios crore |
+| `debt_folios_crore` | `float64` | Source field: debt folios crore |
+| `hybrid_folios_crore` | `float64` | Source field: hybrid folios crore |
+| `others_folios_crore` | `float64` | Source field: others folios crore |
 
-## 2. SQLite Database Tables
+## Database tables
 
-| Table | Description | Primary Key | Foreign Keys |
-|---|---|---|---|
-| dim_fund | Mutual fund scheme details | fund_id | None |
-| dim_date | Calendar and date attributes | date_id | None |
-| fact_nav | Historical NAV observations | nav_id | fund_id, date_id |
-| fact_transactions | Investor transaction records | transaction_id | fund_id, date_id |
-| fact_performance | Scheme performance metrics | performance_id | fund_id |
-| fact_aum | Fund house AUM records | aum_id | date_id |
+| Table | Purpose |
+|---|---|
+| `dim_fund` | Mutual fund scheme details |
+| `dim_date` | Calendar/date attributes |
+| `fact_nav` | Historical NAV observations |
+| `fact_transactions` | Investor transactions |
+| `fact_performance` | Scheme return and risk metrics |
+| `fact_aum` | Fund-house AUM observations |
 
-## 3. Business Rules
+## Important validation rules
 
 - NAV must be greater than zero.
-- Transaction amounts must be greater than zero.
-- Transaction types must be SIP, Lumpsum or Redemption.
-- KYC values must be Verified or Pending.
-- Expense ratio validation range is 0.1% to 2.5%.
-- AUM is stored in crore INR.
-- Transaction amounts are stored in INR.
-- Dates use YYYY-MM-DD format.
-- Date IDs use YYYYMMDD integer format.
-- Imputed NAV records are identified using nav_was_missing.
-
-## 4. Primary and Foreign Key Relationships
-
-- dim_fund.fund_id connects schemes to NAV, transactions and performance.
-- dim_date.date_id connects dates to NAV, transactions and AUM.
-- fact_nav stores scheme NAV observations.
-- fact_transactions stores investor transaction details.
-- fact_performance stores scheme return and risk metrics.
-- fact_aum stores fund house assets under management.
-
-## 5. Data Validation Notes
-
-- Invalid transaction records are retained separately for audit.
-- Performance anomalies are flagged rather than silently removed.
-- Weekend and holiday NAV values are derived using forward filling.
-- Original source CSV files are preserved unchanged.
+- Transaction amount must be greater than zero.
+- Transaction type must be SIP, Lumpsum or Redemption.
+- KYC status must be Verified or Pending.
+- NAV dates inserted or filled by forward-fill are marked by `nav_was_missing`.
+- YoY SIP growth may legitimately be missing for the first 12 months.
